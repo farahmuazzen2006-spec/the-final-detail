@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse past events styled by The Final Detail — candlelit dinners, engagements, bridal showers, birthdays and more.">
+  <meta name="theme-color" content="#70181d">
+  <title>Gallery | The Final Detail</title>
+  <link rel="icon" href="images/bow.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("finalDetailTheme")||"light"}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <a class="logo" href="index.html">The Final Detail</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="decor-options.html">Décor Options</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="build-event.html">Build Your Event</a></li>
+        <li><a href="contact.html">About &amp; Contact</a></li>
+      </ul>
+      <div class="nav-tools">
+        <button type="button" class="bow-chip" id="bow-chip"><img src="images/bow.svg" alt=""><span class="n">0/6</span><span class="txt">bows</span></button>
+        <button type="button" class="icon-btn" id="music-toggle" aria-pressed="false" aria-label="Play background music">🎵</button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme">🕯️</button>
+        <button type="button" class="icon-btn hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" style="background-image:url('images/classy-candelabra.jpg')">
+      <div class="container">
+        <span class="eyebrow">Every event tells a story</span>
+        <h1>Our Event Gallery</h1>
+        <p>Explore our celebrations and get inspired. Tap any photo to open it full screen, and tap the heart to save your favourites.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="filters" id="filters" role="group" aria-label="Filter photos"></div>
+        <p class="center muted" id="gal-count" aria-live="polite"></p>
+        <div class="masonry" id="masonry"></div>
+        <div class="center mt" id="fav-cta" hidden>
+          <a class="btn" id="fav-plan" href="build-event.html">Plan an event inspired by my favourites</a>
+        </div>
+      </div>
+      <button type="button" class="hidden-bow" data-bow="gallery" aria-label="A hidden bow — collect it" style="left:2%;top:40%"></button>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-band reveal" style="background-image:linear-gradient(120deg,rgba(74,14,23,.92),rgba(112,24,29,.8)),url('images/engagement-welcome-mirror.jpg')">
+          <h2>Your Event Could Be Next</h2>
+          <p>Have an event in mind? Let us turn your ideas into a beautiful celebration.</p>
+          <div class="hero-cta"><a class="btn btn-light" href="build-event.html">Request a Quotation</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <div class="lb-top">
+        <div><div class="lb-caption" id="lb-caption"></div><small id="lb-count"></small></div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="icon-btn" id="lb-fav" aria-label="Add to favourites">♡</button>
+          <button type="button" class="icon-btn" id="lb-play" aria-label="Start slideshow">▶</button>
+          <button type="button" class="icon-btn" id="lb-close" aria-label="Close viewer">✕</button>
+        </div>
+      </div>
+      <div class="lb-stage" id="lb-stage">
+        <button type="button" class="icon-btn lb-arrow lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+        <img id="lb-img" src="" alt="">
+        <button type="button" class="icon-btn lb-arrow lb-next" id="lb-next" aria-label="Next photo">›</button>
+        <span class="lb-progress" id="lb-progress"></span>
+      </div>
+      <div class="lb-thumbs" id="lb-thumbs"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="logo" href="index.html">The Final Detail</a>
+      <p>Where every detail matters.<br>Creating memorable occasions, one detail at a time.</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="decor-options.html">Décor Options</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="build-event.html">Build Your Event</a>
+        <a href="contact.html">About &amp; Contact</a>
+      </nav>
+      <small>&copy; <span id="year">2026</span> The Final Detail. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <button type="button" class="icon-btn" id="to-top" aria-label="Back to top">↑</button>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

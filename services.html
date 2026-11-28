@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Event styling services by The Final Detail — bridal showers, themed parties, birthdays, engagements, henna nights and more.">
+  <meta name="theme-color" content="#70181d">
+  <title>Services | The Final Detail</title>
+  <link rel="icon" href="images/bow.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("finalDetailTheme")||"light"}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="container nav-inner" aria-label="Main navigation">
+      <a class="logo" href="index.html">The Final Detail</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" aria-current="page">Services</a></li>
+        <li><a href="decor-options.html">Décor Options</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="build-event.html">Build Your Event</a></li>
+        <li><a href="contact.html">About &amp; Contact</a></li>
+      </ul>
+      <div class="nav-tools">
+        <button type="button" class="bow-chip" id="bow-chip"><img src="images/bow.svg" alt=""><span class="n">0/6</span><span class="txt">bows</span></button>
+        <button type="button" class="icon-btn" id="music-toggle" aria-pressed="false" aria-label="Play background music">🎵</button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch theme">🕯️</button>
+        <button type="button" class="icon-btn hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" style="background-image:url('images/engagement-gold-table.jpg')">
+      <div class="container">
+        <span class="eyebrow">What we do</span>
+        <h1>Our Services</h1>
+        <p>At The Final Detail, we believe every occasion deserves to be celebrated beautifully. We create personalised event setups designed around your ideas, preferences and style.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="toolbar reveal">
+          <label class="search"><span class="sr-only">Search services</span><input type="search" id="svc-search" placeholder="Search e.g. backdrop, cake, lanterns…" autocomplete="off"></label>
+          <div class="flex" style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Sort services">
+            <button type="button" class="chip active" data-sort="default">Featured</button>
+            <button type="button" class="chip" data-sort="low">Price: low → high</button>
+            <button type="button" class="chip" data-sort="high">Price: high → low</button>
+          </div>
+        </div>
+        <p class="muted" id="svc-count" aria-live="polite"></p>
+        <p class="hint">💡 Tap any card to flip it and see what's included.</p>
+        <div class="grid grid-3 mt" id="svc-grid"></div>
+      </div>
+      <button type="button" class="hidden-bow" data-bow="services" aria-label="A hidden bow — collect it" style="left:3%;bottom:40px"></button>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>From idea to the final detail</h2>
+          <div class="divider"></div>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><h3>Choose</h3><p class="muted">Pick your occasion and the décor setups you love.</p></div>
+          <div class="step reveal d1"><h3>Personalise</h3><p class="muted">Tell us your colours, guest count and ideas.</p></div>
+          <div class="step reveal d2"><h3>Get a quote</h3><p class="muted">See an instant estimate, then we confirm your final quotation.</p></div>
+          <div class="step reveal d3"><h3>Celebrate</h3><p class="muted">We style everything — you enjoy every detail.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-band reveal" style="background-image:linear-gradient(120deg,rgba(74,14,23,.92),rgba(112,24,29,.8)),url('images/engagement-flower-wall.jpg')">
+          <h2>Let's Plan Something Special</h2>
+          <p>Have an event in mind? Tell us your ideas and let us bring your vision to life.</p>
+          <div class="hero-cta"><a class="btn btn-light" href="build-event.html">Request a Quotation</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="logo" href="index.html">The Final Detail</a>
+      <p>Where every detail matters.<br>Creating memorable occasions, one detail at a time.</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="decor-options.html">Décor Options</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="build-event.html">Build Your Event</a>
+        <a href="contact.html">About &amp; Contact</a>
+      </nav>
+      <small>&copy; <span id="year">2026</span> The Final Detail. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <button type="button" class="icon-btn" id="to-top" aria-label="Back to top">↑</button>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/services.js"></script>
+</body>
+</html>
